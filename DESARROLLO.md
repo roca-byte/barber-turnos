@@ -63,7 +63,17 @@ Desplegar con `supabase functions deploy notificar`: `supabase/config.toml` ya t
 Si falta el secreto o la url la función responde 500 y no manda nada. Para rotar un valor, un
 `update` y esperar hasta 5 minutos (o redesplegar la función).
 
-## Alta de una barbería
+## Registro propio
+
+`registro.html` + `js/registro.js`: `Api.registrarse` (Supabase Auth `signUp`, con nombre y
+WhatsApp en la metadata) y después la RPC `registrar_barberia` (migración `2026121501`), que
+crea barbería pausada (`activa = false`), barbero, membresía, servicio y horarios, y arma el
+slug desde el nombre. Si el signUp no devuelve sesión (email por confirmar), `Panel.iniciar`
+llama a la RPC con la metadata al primer ingreso. Se aprueba con `docs/aprobar-barberia.sql`.
+El barbero no puede aprobarse solo: `activa` no está entre las columnas que `authenticated`
+puede actualizar.
+
+## Alta de una barbería (a mano)
 
 1. En Supabase: Authentication -> Users -> "Add user" (email y contraseña, "Auto confirm").
 2. Abrí `docs/alta-barberia.sql`, editá las cuatro variables del principio (slug, nombre,

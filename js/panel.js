@@ -39,7 +39,8 @@ const Panel = (() => {
         <div class="campo"><label for="clave">Contraseña</label>
           <input id="clave" type="password" autocomplete="current-password" required></div>
         <button class="boton" id="btn-entrar" type="submit">Entrar</button>
-      </form>`;
+      </form>
+      <p class="sub">¿Todavía no tenés cuenta? <a href="./registro.html">Registrá tu barbería</a>.</p>`;
   }
 
   let entrando = false;
@@ -119,7 +120,7 @@ const Panel = (() => {
         <h1>${esc(est.barberia.nombre)}</h1>
         <button class="boton secundario chico" type="button" data-act="salir">Salir</button>
       </header>
-      ${aviso(est.aviso)}
+      ${aviso(est.aviso)}${est.barberia.activa === false ? `<p class="tarjeta pendiente" role="status"><strong>Tu barbería está esperando aprobación.</strong> Todavía no aparece para tus clientes: te avisamos por WhatsApp cuando esté activa. Mientras tanto, cargá tus servicios y tu horario en Configuración.</p>` : ''}
       <nav class="dias" aria-label="Día">
         <button class="boton secundario" type="button" data-act="dia-ant" aria-label="Día anterior">‹</button>
         <button class="boton secundario" type="button" data-act="hoy">Hoy</button>
@@ -344,6 +345,18 @@ const Panel = (() => {
     try { sesion = await Api.sesion(); } catch (e) { if (await sesionCaida(e)) return; return pantallaErrorCarga(Html.mensajeError(e.codigo)); }
     if (!sesion) return pantallaLogin();
     try { est.barberia = await Api.miBarberia(); } catch (e) { if (await sesionCaida(e)) return; return pantallaErrorCarga(Html.mensajeError(e.codigo)); }
+    // Registro propio con confirmación de email: el signUp no dio sesión y la barbería quedó
+    // en la metadata del usuario. Se termina acá, al primer ingreso.
+    const meta = (sesion.user && sesion.user.user_metadata) || {};
+    if (!est.barberia && meta.barberia_nombre && meta.barberia_whatsapp) {
+      try {
+        await Api.registrarBarberia(meta.barberia_nombre, meta.barberia_whatsapp);
+      } catch (e) {
+        if (await sesionCaida(e)) return;
+        if (e.codigo !== 'YA_REGISTRADO') return pantallaErrorCarga(Html.mensajeError(e.codigo));
+      }
+      try { est.barberia = await Api.miBarberia(); } catch (e) { if (await sesionCaida(e)) return; return pantallaErrorCarga(Html.mensajeError(e.codigo)); }
+    }
     if (!est.barberia) {
       vista().innerHTML = `<h1>Sin barbería</h1><p class="sub">Tu usuario todavía no tiene una barbería asignada.</p>
         <button class="boton secundario" type="button" data-act="salir">Salir</button>`;

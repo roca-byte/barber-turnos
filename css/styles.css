@@ -175,3 +175,6 @@ h2 { font-size: 1.15rem; margin: 20px 0 8px; }
   .hoja-qr .qr svg { width: 12cm; border: 0; }
   .hoja-texto { font-size: 1.8rem; }
 }
+
+/* Barbería registrada sola que todavía no aprobó el admin (activa = false). */
+.pendiente { border-left: 4px solid var(--mal); }

@@ -24,7 +24,7 @@ turnos superpuestos y los mensajes de ida y vuelta.
 
 **El barbero**
 
-1. Entra al panel con su email y contraseña (se instala en el celular como una app).
+1. Se registra solo en `registro.html` (su barbería queda pausada hasta que se aprueba) y entra al panel con su email y contraseña (se instala en el celular como una app).
 2. Ve la agenda del día y marca cada turno como Atendido, No vino o Cancelado.
 3. Carga turnos a mano, bloquea horarios y ve qué clientes faltan seguido.
 4. Arma sus servicios (duración y precio) y su horario semanal, y comparte su link o un QR

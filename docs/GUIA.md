@@ -355,7 +355,31 @@ cuando vos decidas, después de mergear la rama de trabajo a `main`:
 Cuando cambies archivos de la app, acordate de subir `VERSION` en `sw.js` (si no, los celulares
 siguen con la versión vieja guardada).
 
-## Dar de alta una barbería
+## Barberías que se registran solas
+
+El barbero puede registrarse sin que hagas nada: entra a
+`https://roca-byte.github.io/barber-turnos/registro.html` (o al link "Registrá tu barbería"
+del ingreso al panel), completa el nombre de la barbería, su WhatsApp, su email y una
+contraseña, y listo. La barbería queda **pausada**: él ya puede entrar al panel y cargar
+servicios y horarios, pero sus clientes todavía no la ven.
+
+Para aprobarla:
+
+1. En Supabase: **SQL Editor → New query** y pegá `docs/aprobar-barberia.sql`.
+2. Corré la primera consulta: lista las barberías pendientes con su email y su WhatsApp.
+3. Copiá el `slug` de la que quieras aprobar, ponelo en la línea del `update` y corré solo esa línea.
+4. Avisale por WhatsApp que ya está activa y pasale el link para sus clientes (también lo
+   saca él desde **Configuración → Mi link y QR**).
+
+**Confirmación de email:** en **Authentication → Sign In / Providers → Email**, dejá
+**apagado** "Confirm email". El servidor de mails gratis de Supabase solo manda a las
+cuentas de tu equipo, así que el mail de confirmación no le llegaría al barbero. La
+aprobación manual ya cumple ese control. Si algún día lo prendés (con un servidor de mails
+propio), el registro igual funciona: se termina la primera vez que el barbero entra al panel.
+
+## Dar de alta una barbería a mano
+
+Sigue sirviendo si preferís armarle la cuenta vos.
 
 Son dos pasos y los dos se hacen en el panel de Supabase.
 

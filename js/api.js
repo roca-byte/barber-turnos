@@ -5,7 +5,7 @@
 const Api = (() => {
   const CODIGOS = ['BARBERIA_NO_EXISTE', 'SERVICIO_NO_EXISTE', 'HORARIO_NO_DISPONIBLE', 'TELEFONO_INVALIDO',
     'NOMBRE_INVALIDO', 'CLIENTE_BLOQUEADO', 'LIMITE_TURNOS', 'LIMITE_HORA', 'TURNO_NO_EXISTE',
-    'FUERA_DE_PLAZO', 'NO_AUTORIZADO', 'RANGO_INVALIDO', 'ESTADO_INVALIDO'];
+    'FUERA_DE_PLAZO', 'NO_AUTORIZADO', 'RANGO_INVALIDO', 'ESTADO_INVALIDO', 'YA_REGISTRADO'];
 
   let cliente = null;
   let publico = false;
@@ -70,6 +70,17 @@ const Api = (() => {
     const data = await ok(db().auth.getSession());
     return data.session;
   }
+  // Registro propio (registro.html). Los datos de la barbería van también en la metadata del
+  // usuario: si el proyecto pide confirmar el email no hay sesión todavía, y el panel termina
+  // el registro con ellos al primer ingreso. Devuelve { user, session } (session puede ser null).
+  async function registrarse(email, clave, nombre, whatsapp) {
+    const panel = location.href.replace(/[^/]*$/, 'panel.html');
+    return ok(db().auth.signUp({
+      email, password: clave,
+      options: { data: { barberia_nombre: nombre, barberia_whatsapp: whatsapp }, emailRedirectTo: panel }
+    }));
+  }
+  const registrarBarberia = (nombre, whatsapp) => rpc('registrar_barberia', { p_nombre: nombre, p_whatsapp: whatsapp });
   // La barbería del usuario logueado (la política RLS solo deja ver la propia).
   async function miBarberia() {
     const filas = await ok(db().from('barberias').select('*').limit(1));
@@ -138,7 +149,7 @@ const Api = (() => {
 
   return {
     barberia, dias, horarios, reservar, verTurno, cancelarTurno,
-    entrar, salir, sesion, miBarberia,
+    entrar, salir, sesion, miBarberia, registrarse, registrarBarberia,
     agendaDia, turnoManual, bloquear, borrarBloqueo, marcarTurno, clientesConFaltas, desbloquear,
     servicios, horariosSemana, barberoPrincipal, ajustes, push, vapidPublica,
     modoPublico, _aError: aError // expuesto solo para poder probar la conversión de errores

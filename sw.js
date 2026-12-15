@@ -7,13 +7,14 @@
  *
  * Los datos (turnos, servicios) NO se guardan acá: viven en Supabase y se piden siempre.
  */
-const VERSION = 'barber-turnos-v14';
+const VERSION = 'barber-turnos-v15';
 
 // RUTAS RELATIVAS: en GitHub Pages la app está en /barber-turnos/, no en la raíz del dominio.
 const ARCHIVOS = [
   './',
   './index.html',
   './panel.html',
+  './registro.html',
   './css/styles.css',
   './js/config.js',
   './js/html.js',
@@ -23,6 +24,7 @@ const ARCHIVOS = [
   './js/api.js',
   './js/reserva.js',
   './js/panel.js',
+  './js/registro.js',
   './js/config-panel.js',
   './js/push.js',
   './vendor/supabase.js',
