@@ -9,8 +9,13 @@ Supabase (Postgres con RLS y funciones). Sin cuentas para el cliente.
 
 ## Direcciones
 
-- Cliente: `https://roca-byte.github.io/barber-turnos/index.html?b=<slug>`
-- Panel del barbero: `https://roca-byte.github.io/barber-turnos/panel.html`
+- **Para barberos (presentación y contacto):** https://roca-byte.github.io/barber-turnos/barberos.html.
+  La dirección pelada (sin `?b=` ni `?t=`) lleva acá.
+- **Demo:** https://roca-byte.github.io/barber-turnos/demo.html, una barbería de prueba para ver
+  cómo reserva un cliente. No usa la base: los turnos quedan solo en ese navegador.
+- **Cliente:** `https://roca-byte.github.io/barber-turnos/index.html?b=<slug>`, donde `<slug>`
+  es el nombre corto de la barbería (por ejemplo, `lo-de-tito`).
+- **Panel del barbero:** https://roca-byte.github.io/barber-turnos/panel.html
 
 <p align="center"><img src="docs/img/demo.gif" alt="Un cliente reserva y el barbero lo ve en su agenda" width="280"></p>
 

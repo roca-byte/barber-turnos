@@ -1,0 +1,134 @@
+/* barberos.css — página para barberos (barberos.html). Aparte de styles.css: es una página de
+   presentación, no una pantalla de la app. Verde de sillón de barbería y bronce (el mismo
+   ámbar de la app), títulos condensados como los carteles de vidriera. Mobile first. */
+
+:root {
+  --verde: #163a31;        /* sillón de cuero */
+  --verde-suave: #e4ece8;
+  --bronce: #d39b34;       /* el acento de la app, un poco más claro sobre el verde */
+  --bronce-oscuro: #8a5d0b; /* bronce para texto sobre claro: contraste AA */
+  --papel: #f6f7f4;
+  --tinta: #1a1d21;
+  --gris: #555d66;
+  --linea: #cfd6d2;
+  --radio: 10px;
+  --titulos: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--texto);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--papel);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2 {
+  font-family: var(--titulos);
+  font-stretch: condensed;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+h1 { font-size: clamp(2.6rem, 11vw, 4.6rem); }
+h2 { font-size: clamp(1.9rem, 6vw, 2.6rem); margin-bottom: 20px; }
+
+a { color: inherit; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--bronce); outline-offset: 3px; border-radius: 4px; }
+
+/* ── Tapa (hero) ── */
+.tapa { background: var(--verde); color: #f3f1ea; padding: 18px 20px 0; overflow: hidden; }
+.tapa-marca { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+.tapa-marca img { border-radius: 7px; display: block; }
+.tapa-cuerpo { max-width: 1040px; margin: 0 auto; padding: 40px 0 0; display: grid; gap: 36px; }
+.tapa h1 { max-width: 11ch; }
+.bajada { font-size: 1.15rem; max-width: 34em; margin: 18px 0 26px; color: #d9e2dd; }
+.nota { font-size: .92rem; color: #b9c8c0; margin: 14px 0 0; max-width: 34em; }
+
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 12px 22px; border-radius: var(--radio);
+  font: inherit; font-weight: 700; text-decoration: none; border: 2px solid transparent;
+}
+.btn-lleno { background: var(--bronce); color: var(--tinta); border-color: var(--bronce); }
+.btn-lleno:hover { background: #e2ab45; border-color: #e2ab45; }
+.btn-borde { border-color: currentColor; }
+.btn-borde:hover { background: rgba(255, 255, 255, .08); }
+.btn[hidden] { display: none; }
+
+/* El celular con la reserva andando: lo único que se mueve en la página (es el GIF). */
+.celu { margin: 0 auto; width: min(78vw, 280px); align-self: end; }
+.celu img {
+  display: block; width: 100%; height: auto;
+  border: 10px solid #0d221c; border-bottom: 0; border-radius: 34px 34px 0 0;
+  background: #fff;
+}
+
+/* ── Bloques ── */
+.bloque { max-width: 1040px; margin: 0 auto; padding: 56px 20px; }
+.bloque + .bloque { border-top: 1px solid var(--linea); }
+
+/* Los pasos sí son una secuencia: van numerados. */
+.pasos { list-style: none; counter-reset: paso; margin: 0; padding: 0; display: grid; gap: 22px; max-width: 46em; }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: 2.6rem 1fr; gap: 12px; align-items: baseline; }
+.pasos li::before {
+  content: counter(paso);
+  font-family: var(--titulos); font-stretch: condensed; font-weight: 800; font-size: 2rem; line-height: 1;
+  color: var(--bronce-oscuro);
+}
+.ver-mas { margin: 26px 0 0; }
+.ver-mas a { font-weight: 700; color: var(--verde); text-underline-offset: 3px; }
+
+.bloque-panel { display: grid; gap: 32px; }
+.lista { margin: 0; padding-left: 1.1em; display: grid; gap: 12px; max-width: 40em; }
+.lista li::marker { color: var(--bronce-oscuro); }
+.captura { margin: 0; justify-self: center; width: min(86vw, 320px); }
+.captura img {
+  display: block; width: 100%; height: 520px; object-fit: cover; object-position: top;
+  border: 1px solid var(--linea); border-radius: 18px;
+}
+
+/* El trato: tres promesas, sin números (no es una secuencia). */
+.bloque-trato { background: var(--verde-suave); max-width: none; }
+.bloque-trato > * { max-width: 1000px; margin-left: auto; margin-right: auto; }
+.bloque-trato + .bloque { border-top: 0; }
+.trato { display: grid; gap: 26px; margin: 0 auto; }
+.trato div { border-left: 4px solid var(--bronce); padding-left: 16px; }
+.trato dt { font-family: var(--titulos); font-stretch: condensed; font-weight: 800; font-size: 1.5rem; line-height: 1.1; }
+.trato dd { margin: 6px 0 0; color: var(--gris); max-width: 28em; }
+
+details { border-bottom: 1px solid var(--linea); max-width: 46em; }
+summary { cursor: pointer; padding: 16px 0; font-weight: 700; list-style-position: outside; }
+details p { margin: 0 0 18px; color: var(--gris); }
+
+/* ── Cierre ── */
+.cierre { background: var(--verde); color: #f3f1ea; padding: 60px 20px; }
+.cierre > * { max-width: 1040px; margin-left: auto; margin-right: auto; }
+.cierre h2 { margin-bottom: 12px; }
+.cierre p { color: #d9e2dd; margin-top: 0; margin-bottom: 24px; }
+
+.pie { text-align: center; padding: 22px 20px 30px; font-size: .88rem; color: var(--gris); }
+.pie p { margin: 0; }
+.pie a { margin-left: 4px; }
+
+/* ── Pantallas anchas ── */
+@media (min-width: 820px) {
+  .tapa-cuerpo { grid-template-columns: 1.25fr 1fr; align-items: end; padding-top: 56px; }
+  .tapa-texto { padding-bottom: 72px; }
+  .celu { width: 290px; margin: 0 0 0 auto; }
+  .bloque { padding: 80px 20px; }
+  .bloque-panel { grid-template-columns: 1.3fr 1fr; align-items: start; }
+  .trato { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* El GIF no se puede pausar con CSS: se muestra la primera pantalla fija en su lugar. */
+  .celu img { content: url("../docs/img/cliente-1-servicios.png"); }
+}

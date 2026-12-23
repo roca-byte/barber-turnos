@@ -8,6 +8,7 @@ node tests/sql/correr.js    # base de datos (esquema, funciones, RLS)
 node tests/sql/correr.js --solo 01_esquema.test.sql   # una sola prueba SQL
 node tests/e2e-cliente.js   # página del cliente en Chromium, Supabase simulado
 node tests/e2e-panel.js     # panel del barbero en Chromium, Supabase simulado
+node tests/e2e-demo.js [capturas]   # demo.html y barberos.html en Chromium, sin red
 node tests/e2e-real.js <slug>   # MANUAL, usa la red: ver "Prueba contra el Supabase real"
 ```
 
@@ -105,3 +106,13 @@ pedidos a ningún host que no sea el local o el falso. Reusan el servidor y los 
 `tools/` y `tests/` no están en `ARCHIVOS` de `sw.js`: no se cachean en el celular. Si cambia algo
 visible de la app, volver a correr las dos herramientas y revisar que la guía siga diciendo lo que
 la app hace.
+
+## Demo y página para barberos
+
+- `demo.html` usa la misma pantalla del cliente (`js/reserva.js`) pero carga `js/api-demo.js` en
+  vez de supabase, config y api: la "Barbería El Molino" con datos inventados. Usa el reloj
+  real, muestra parte de la agenda ocupada (fijo por horario) y guarda los turnos de prueba en
+  el `localStorage` del navegador, así el link del turno anda. Nunca toca la base.
+- `barberos.html` + `css/barberos.css`: la presentación para barberos. El número de WhatsApp de
+  los botones de contacto está en la variable `WHATSAPP` del script al final del archivo; vacía,
+  los botones no se muestran.
