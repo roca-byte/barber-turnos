@@ -1,6 +1,7 @@
 // reserva.js — página pública del cliente (index.html). Una función por pantalla, que
 // reemplaza el contenido de #vista; el estado de la reserva en curso vive en `est`.
-// Hay dos entradas: ?b=<slug> (reservar) y ?t=<token> (ver / cancelar un turno).
+// Hay dos entradas: ?b=<slug> (reservar) y ?t=<token> (ver / cancelar un turno). Sin
+// ninguna de las dos, lleva a barberos.html. También la usa demo.html, con js/api-demo.js.
 // Toda hora se muestra en la zona de la barbería (Fechas), no la del dispositivo.
 // Todo texto que viene de afuera pasa por Html.esc antes de innerHTML.
 const Reserva = (() => {
@@ -21,9 +22,11 @@ const Reserva = (() => {
   const cargando = () => { vista().innerHTML = '<p class="sub">Cargando…</p>'; };
 
   // Link absoluto al turno. Se arma desde location para que ande bajo /barber-turnos/ en
-  // GitHub Pages y también si la página se abrió como .../ (sin index.html).
+  // GitHub Pages y también si la página se abrió como .../ (sin index.html). En la demo
+  // (Api.demo) el link sigue en demo.html: el turno de prueba solo existe ahí.
   function linkTurno(token) {
-    const base = location.origin + location.pathname.replace(/[^/]*$/, 'index.html');
+    const pagina = Api.demo ? Api.demo.pagina : 'index.html';
+    const base = location.origin + location.pathname.replace(/[^/]*$/, pagina);
     return base + '?t=' + token;
   }
 
@@ -218,11 +221,12 @@ const Reserva = (() => {
   // ---------- Arranque ----------
   async function iniciar() {
     const q = new URLSearchParams(location.search);
-    est.slug = q.get('b');
+    est.slug = q.get('b') || (Api.demo ? Api.demo.slug : null);
     est.token = q.get('t');
     cargando();
     if (est.token) return pantallaTurno();
-    if (!est.slug) return pantallaNoEncontrada('barberia');
+    // Sin barbería ni turno (alguien abrió la dirección pelada): va a la página para barberos.
+    if (!est.slug) return location.replace(location.pathname.replace(/[^/]*$/, 'barberos.html'));
     try { est.barberia = await Api.barberia(est.slug); } catch (e) { return pantallaError(Html.mensajeError(e.codigo)); }
     if (!est.barberia) return pantallaNoEncontrada('barberia');
     document.title = est.barberia.nombre + ' · Reservá tu turno';

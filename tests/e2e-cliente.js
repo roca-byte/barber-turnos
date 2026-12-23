@@ -221,8 +221,8 @@ const abrir = abrirBase; // (browser, BASE, ruta, rpc)
   ok(true, '?b= inexistente: "No encontramos esta barbería"');
   await page.context().close();
   page = await abrir(browser, BASE, '', {});
-  await page.waitForFunction(() => document.getElementById('vista').textContent.includes('No encontramos esta barbería'));
-  ok(true, 'sin parámetros: "No encontramos esta barbería"');
+  await page.waitForURL(/\/barberos\.html$/);
+  ok(true, 'sin parámetros: lleva a la página para barberos (barberos.html)');
   await page.context().close();
 
   await browser.close();

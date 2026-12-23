@@ -35,6 +35,10 @@ barbero, el cliente y el administrador, está en la [guía de uso](docs/GUIA.md)
 
 ## Direcciones
 
+- **Para barberos (presentación y contacto):** https://roca-byte.github.io/barber-turnos/barberos.html.
+  La dirección pelada (sin `?b=` ni `?t=`) lleva acá.
+- **Demo:** https://roca-byte.github.io/barber-turnos/demo.html, una barbería de prueba para ver
+  cómo reserva un cliente. No usa la base: los turnos quedan solo en ese navegador.
 - **Cliente:** `https://roca-byte.github.io/barber-turnos/index.html?b=<slug>`, donde `<slug>`
   es el nombre corto de la barbería (por ejemplo, `lo-de-tito`).
 - **Panel del barbero:** https://roca-byte.github.io/barber-turnos/panel.html
